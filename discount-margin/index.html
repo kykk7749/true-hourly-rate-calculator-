@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ============================================================
+  KYKK STUDIO — Free Discount & Free Shipping Profit Calculator
+  https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/
+
+  TODO_PRODUCT_URL
+  ------------------------------------------------------------------
+  The "Etsy & Shopify Seller Profit OS 2027" ($12.99) product page is not
+  published yet. Every main CTA link below currently points to the live
+  KYKK Studio store (https://payhip.com/kykkstudio) and carries a
+  "data-todo-product-url" attribute.
+
+  When the individual product page goes live:
+    1) Change TODO_PRODUCT_URL in app.js (single source — it rewrites every
+       data-todo-product-url link at load time, keeping its UTM content tag).
+    2) Update the fallback hrefs in this file (search "payhip.com/kykkstudio").
+  ============================================================
+-->
+<title>Free Discount &amp; Free Shipping Profit Calculator | KYKK Studio</title>
+<meta name="description" content="See what a discount and free shipping really cost you. Free Etsy &amp; Shopify profit calculator: regular vs promo profit per order, margin and extra orders needed.">
+<link rel="canonical" href="https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/">
+<meta name="theme-color" content="#0b262c">
+<meta name="robots" content="index, follow">
+<meta name="author" content="KYKK Studio">
+<meta name="keywords" content="discount profit calculator, free shipping calculator, Etsy fee calculator, Shopify profit calculator, discount margin calculator, ecommerce profit calculator, break even orders, extra orders needed">
+
+<!-- Social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KYKK Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/">
+<meta property="og:title" content="Free Discount &amp; Free Shipping Profit Calculator — Etsy &amp; Shopify">
+<meta property="og:description" content="20% off + free shipping can cut your profit by two thirds. See regular vs promo profit per order, and how many extra orders you'd need to keep the same monthly profit. Free, no sign-up.">
+<meta property="og:image" content="https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Discount &amp; Free Shipping Profit Calculator by KYKK Studio — regular profit $17.92 per order vs promo $6.06, +195.6% more orders needed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Discount &amp; Free Shipping Profit Calculator — Etsy &amp; Shopify">
+<meta name="twitter:description" content="See regular vs promo profit per order and the extra orders needed to keep the same monthly profit. Etsy &amp; Shopify fee presets, no sign-up.">
+<meta name="twitter:image" content="https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/og-preview.png">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Discount & Free Shipping Profit Calculator",
+  "url": "https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "KYKK Studio", "url": "https://payhip.com/kykkstudio" },
+  "description": "Free interactive calculator for Etsy and Shopify sellers that compares regular and promo net profit per order after a discount and free shipping, with Etsy and Shopify fee presets, and shows how many extra orders are needed to keep the same monthly profit."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "KYKK Studio Free Tools", "item": "https://kykk7749.github.io/true-hourly-rate-calculator-/" },
+    { "@type": "ListItem", "position": 2, "name": "Discount & Free Shipping Profit Calculator", "item": "https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this calculator really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calculator on this page is 100% free, needs no sign-up or email, and runs entirely in your browser. Nothing you type is stored or sent anywhere." }
+    },
+    {
+      "@type": "Question",
+      "name": "What fees does the Etsy preset include?",
+      "acceptedAnswer": { "@type": "Answer", "text": "6.5% transaction fee + 3% + $0.25 payment processing + a $0.20 listing fee per order, which adds up to about 9.5% + $0.45 of the item price plus shipping charged. Etsy Offsite Ads (15%) and VAT/GST are not included — choose Custom to add them." }
+    },
+    {
+      "@type": "Question",
+      "name": "What about the Shopify preset?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2.9% + $0.30 per order — the Shopify Basic card rate with Shopify Payments in the US. Other plans, countries and third-party gateways differ, so switch to Custom and type your own percentage and fixed fee." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Offer Free Shipping change the math?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With Free Shipping on, the buyer pays $0 shipping during the promo, so the shipping you normally charge disappears from revenue while your actual shipping cost stays. That is why 20% off + free shipping cuts deeper than the discount alone." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are fees calculated on the discounted price or the regular price?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On what the buyer actually pays: the discounted item price plus any shipping charged. Lower prices mean slightly lower fees, but nowhere near enough to offset the discount." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does To make the SAME monthly profit mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It divides your regular monthly profit by the promo profit per order to find how many orders you would need to match it, then shows the extra percentage and order count compared with your current volume. If promo profit is zero or negative, no order volume can recover it." }
+    },
+    {
+      "@type": "Question",
+      "name": "My platform isn't Etsy or Shopify. Can I still use it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — choose Custom and enter the percentage fee and fixed fee per order. It works for Amazon, TikTok Shop, eBay, WooCommerce, Squarespace and any other platform with a percentage plus fixed fee." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data saved or sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens inside your browser. No account, no cookies required, no numbers leave your device." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="KYKK Studio — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3ab4b"/><path d="M16 6v20M10 10.5l12 11M22 10.5l-12 11M16 6l-3 3M16 6l3 3M16 26l-3-3M16 26l3-3" stroke="#0b262c" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">KYKK STUDIO</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#os">Profit OS 2027</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="header-chip">Free · No sign-up</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">For Etsy &amp; Shopify sellers</span>
+      <h1>Discounts and free shipping <span class="hl">quietly wipe out</span> your profit.</h1>
+      <p class="hero-sub">Type your price, costs and platform fees. See your <strong>real net profit per order</strong> before and after the promo — and how many more orders you would need to keep the same monthly profit.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">Etsy &amp; Shopify fee presets</span>
+        <span class="hero-chip">Real-time results</span>
+        <span class="hero-chip">100% free · No sign-up</span>
+        <span class="hero-chip">Nothing stored or sent</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="calc-section" id="calculator" aria-labelledby="calc-heading">
+    <div class="wrap">
+      <h2 id="calc-heading" class="sr-only">Free discount and free shipping profit calculator</h2>
+      <div class="calc-grid">
+
+        <!-- INPUTS -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-num" aria-hidden="true">1</span>
+            <h3 class="panel-title">Your product numbers</h3>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="price">Product price <span class="hint">(regular)</span></label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="price" type="number" min="0" step="0.5" value="38" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cogs">Cost of Goods <span class="hint">(COGS)</span></label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="cogs" type="number" min="0" step="0.25" value="11.50" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="shipCost">Actual shipping cost</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="shipCost" type="number" min="0" step="0.25" value="5.50" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="shipCharged">Shipping charged to buyer</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="shipCharged" type="number" min="0" step="0.25" value="5.50" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="adCost">Ad cost per order <span class="hint">(optional)</span></label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="adCost" type="number" min="0" step="0.25" value="4.00" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="monthlyOrders">Monthly orders</label>
+              <div class="input-wrap">
+                <input id="monthlyOrders" type="number" min="0" step="1" value="150" inputmode="numeric" autocomplete="off">
+                <span class="unit">orders</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field preset-field">
+            <span class="field-label" id="presetLabel">Platform preset</span>
+            <div class="preset-group" role="group" aria-labelledby="presetLabel">
+              <button type="button" class="preset-btn" data-preset="etsy" aria-pressed="true">Etsy</button>
+              <button type="button" class="preset-btn" data-preset="shopify" aria-pressed="false">Shopify</button>
+              <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">Custom</button>
+            </div>
+            <p class="fee-summary" id="feeSummary"></p>
+            <div class="custom-fee" id="customFeeRow" hidden>
+              <div class="field">
+                <label for="feePct">Fee rate <span class="hint">(% of item + shipping)</span></label>
+                <div class="input-wrap input-wrap--pct">
+                  <input id="feePct" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="feeFixed">Fixed fee <span class="hint">(per order)</span></label>
+                <div class="input-wrap input-wrap--pre">
+                  <span class="unit unit--pre">$</span>
+                  <input id="feeFixed" type="number" min="0" step="0.05" value="0.30" inputmode="decimal" autocomplete="off">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panel-head">
+            <span class="panel-num" aria-hidden="true">2</span>
+            <h3 class="panel-title">Your promo</h3>
+          </div>
+
+          <div class="field">
+            <label for="discountRange">Discount <span class="hint">(0–50%)</span></label>
+            <div class="discount-row">
+              <input id="discountRange" type="range" min="0" max="50" step="1" value="20" aria-label="Discount percent slider">
+              <div class="discount-val input-wrap input-wrap--pct">
+                <input id="discountNum" type="number" min="0" max="50" step="1" value="20" inputmode="numeric" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="range-ends" aria-hidden="true"><span>0%</span><span>50%</span></div>
+          </div>
+
+          <label class="toggle is-on" for="freeShip" id="freeShipToggle">
+            <input id="freeShip" class="toggle-input" type="checkbox" role="switch" checked>
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-text">
+              <strong>Offer Free Shipping</strong>
+              <span class="toggle-sub">In this promo the buyer pays $0 shipping and you cover the full shipping cost.</span>
+            </span>
+          </label>
+          <p class="free-ship-note" id="freeShipNote">—</p>
+
+          <div class="example-row">
+            <button type="button" class="example-btn" id="exampleBtn">Load Etsy example</button>
+            <span class="example-note">$38 price · $11.50 COGS · 20% off · free shipping</span>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-top">
+            <span class="result-label">LIVE DIAGNOSIS</span>
+            <span class="badge badge--squeeze" id="resultBadge"><span id="badgeText">MARGIN SQUEEZE</span></span>
+          </div>
+
+          <p class="empty-note" id="emptyNote">Enter a product price above $0 to start the diagnosis.</p>
+
+          <div class="margin-compare">
+            <div class="mcard">
+              <div class="mcard-label">Regular net profit / order</div>
+              <div class="mcard-value num pos" id="regularProfit">—</div>
+              <div class="mcard-pct" id="regularPct">—</div>
+            </div>
+            <div class="mcard is-event" id="promoCard">
+              <div class="mcard-label">Promo net profit / order <span class="mcard-tag" id="promoTag">20% OFF + FREE SHIPPING</span></div>
+              <div class="mcard-value num" id="promoProfit">—</div>
+              <div class="mcard-pct" id="promoPct">—</div>
+            </div>
+          </div>
+          <div class="delta-line" id="deltaLine"></div>
+
+          <div class="shock" id="shockBox">
+            <div class="shock-main" id="shockMain">—</div>
+            <div class="shock-sub" id="shockSub"></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini">
+              <div class="mini-label">Regular monthly profit</div>
+              <div class="mini-value num" id="miniRegularMonthly">—</div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Promo monthly profit <span class="mini-note">(same orders)</span></div>
+              <div class="mini-value num" id="miniPromoMonthly">—</div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Orders needed to match</div>
+              <div class="mini-value num" id="miniNeed">—</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">Where each dollar goes — Regular vs Promo</div>
+            <div id="chartSvg" class="chart-svg" role="img" aria-label="Stacked bar chart comparing regular and promo order revenue split into COGS, shipping, platform fee, ad cost and profit"></div>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-dot" style="background:#2f9484"></span>COGS</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#7fc8bb"></span>Shipping</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#e3ab4b"></span>Platform fee</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d9774c"></span>Ad cost</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#33b58a"></span>Profit</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#e0503c"></span>Loss</span>
+            </div>
+            <div class="breakdown">
+              <div class="bd-col">
+                <h4>Regular order</h4>
+                <div id="bdRegular"></div>
+              </div>
+              <div class="bd-col">
+                <h4>Promo order</h4>
+                <div id="bdPromo"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--alt" id="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">How it works</span>
+        <h2 id="how-heading" class="section-title">Three lines of math, and the whole promo becomes obvious</h2>
+        <p class="section-sub">Fees follow what the buyer actually pays. Free Shipping removes the shipping revenue but leaves your shipping cost right where it is.</p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h3><span class="formula-step">1</span>Regular net profit / order</h3>
+          <div class="formula-code">Price + Shipping charged<br>− COGS − Actual shipping<br>− Platform fee − Ad cost</div>
+          <p>What one normal sale keeps after every real cost. Etsy preset: 9.5% of (item + shipping) + $0.45 (3% + $0.25 payment and $0.20 listing).</p>
+        </div>
+        <div class="formula-card">
+          <h3><span class="formula-step">2</span>Promo net profit / order</h3>
+          <div class="formula-code">Price × (1 − Discount)<br>+ Shipping charged*<br>− the same costs</div>
+          <p>*With Offer Free Shipping on, shipping charged becomes $0 while actual shipping cost stays. Fees are recalculated on the lower amount the buyer pays.</p>
+        </div>
+        <div class="formula-card">
+          <h3><span class="formula-step">3</span>Orders to keep the same profit</h3>
+          <div class="formula-code">Regular monthly profit<br>÷ Promo profit per order<br>= Orders you need</div>
+          <p>Compare that with your current monthly orders to see the extra %. If promo profit is $0 or negative, no order volume can make it back.</p>
+        </div>
+      </div>
+
+      <div class="caution-box">
+        <span class="caution-icon" aria-hidden="true">⚠️</span>
+        <p><strong>Good to know.</strong> This is a planning estimate based on the numbers you type. Fees differ by region, category and plan — Etsy Offsite Ads (15%), VAT/GST, returns, refunds and Shopify app charges are not included. Switch to <strong>Custom</strong> to enter your exact effective fee rate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA — PROFIT OS 2027 ============ -->
+  <section class="cta-section" id="os" aria-labelledby="cta-heading">
+    <div class="wrap cta-inner">
+      <div>
+        <span class="section-eyebrow">From one promo to your whole store</span>
+        <h2 id="cta-heading" class="section-title">This free check covers one promo.<br>Run every product in one place.</h2>
+        <p class="cta-copy"><strong>Etsy &amp; Shopify Seller Profit OS 2027</strong> is the complete Excel &amp; Google Sheets kit built around the exact math you just used — scaled to 50 products, every month of the year.</p>
+        <ul class="cta-list">
+          <li><span class="tick">✓</span><span>50-SKU Product Pricer — COGS, packaging, shipping, Etsy &amp; Shopify fee presets</span></li>
+          <li><span class="tick">✓</span><span>Discount Simulator — 10% to 50% off + free shipping, with extra-volume warnings</span></li>
+          <li><span class="tick">✓</span><span>Monthly Break-Even Tracker — fixed costs to break-even and $2K / $5K / $10K targets</span></li>
+          <li><span class="tick">✓</span><span>2027 Fee Reference, live Dashboard charts and a 6-page Quick-Start Playbook (PDF)</span></li>
+        </ul>
+      </div>
+      <div class="cta-card">
+        <span class="cta-card-tag">COMING SOON · 2027 EDITION</span>
+        <h3>Etsy &amp; Shopify Seller Profit OS 2027</h3>
+        <p>Excel + Google Sheets workbook, fee reference and Quick-Start Playbook. No macros, no subscription.</p>
+        <div class="cta-price">$12.99 <small>one-time</small></div>
+        <ul class="cta-compare" aria-label="What is in the kit">
+          <li><span class="tick">✓</span><span>Works in Excel and Google Sheets</span></li>
+          <li><span class="tick">✓</span><span>Built-in Etsy &amp; Shopify fee presets, editable for any platform</span></li>
+          <li><span class="tick">✓</span><span>Instant download · No subscription</span></li>
+        </ul>
+        <a class="btn btn-gold" href="https://payhip.com/kykkstudio?utm_source=discount_margin_calc&amp;utm_medium=free_calculator&amp;utm_campaign=profit_os_2027&amp;utm_content=main_cta" data-todo-product-url="main_cta" target="_blank" rel="noopener">
+          Get the Profit OS 2027 — $12.99 <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="cta-fine">Launching soon on Payhip — the button opens the KYKK Studio store in the meantime.</p>
+        <div class="cta-sublinks">
+          <a class="cta-sublink" href="https://payhip.com/b/UmrTx?utm_source=discount_margin_calc&amp;utm_medium=free_calculator&amp;utm_campaign=cross_sell&amp;utm_content=freelancer_os" target="_blank" rel="noopener">
+            <span>Freelancer Launch &amp; Profit OS 2027 <small>All-in-One Business Kit · $19.99</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="cta-sublink" href="../" rel="noopener">
+            <span>True Hourly Rate Calculator <small>Free tool for freelancers &amp; agencies</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="cta-sublink" href="https://payhip.com/b/f3vqT?utm_source=discount_margin_calc&amp;utm_medium=free_calculator&amp;utm_campaign=cross_sell&amp;utm_content=hourly_toolkit" target="_blank" rel="noopener">
+            <span>True Hourly Rate Full Toolkit <small>5-tab Excel &amp; Sheets workbook · $7.99</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 id="faq-heading" class="section-title">Questions, answered</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is this calculator really free?</summary>
+          <p>Yes. The calculator on this page is 100% free, needs no sign-up or email, and runs entirely in your browser. Nothing you type is stored or sent anywhere.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What fees does the Etsy preset include?</summary>
+          <p>6.5% transaction fee + 3% + $0.25 payment processing + a $0.20 listing fee per order, which adds up to about 9.5% + $0.45 of the item price plus shipping charged. Etsy Offsite Ads (15%) and VAT/GST are not included — choose Custom to add them.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What about the Shopify preset?</summary>
+          <p>2.9% + $0.30 per order — the Shopify Basic card rate with Shopify Payments in the US. Other plans, countries and third-party gateways differ, so switch to Custom and type your own percentage and fixed fee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does "Offer Free Shipping" change the math?</summary>
+          <p>With Free Shipping on, the buyer pays $0 shipping during the promo, so the shipping you normally charge disappears from revenue while your actual shipping cost stays. That is why 20% off + free shipping cuts deeper than the discount alone.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are fees calculated on the discounted price or the regular price?</summary>
+          <p>On what the buyer actually pays: the discounted item price plus any shipping charged. Lower prices mean slightly lower fees, but nowhere near enough to offset the discount.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does "To make the SAME monthly profit" mean?</summary>
+          <p>It divides your regular monthly profit by the promo profit per order to find how many orders you would need to match it, then shows the extra percentage and order count compared with your current volume. If promo profit is zero or negative, no order volume can recover it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>My platform isn't Etsy or Shopify. Can I still use it?</summary>
+          <p>Yes — choose Custom and enter the percentage fee and fixed fee per order. It works for Amazon, TikTok Shop, eBay, WooCommerce, Squarespace and any other platform with a percentage plus fixed fee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data saved or sent anywhere?</summary>
+          <p>No. Every calculation happens inside your browser. No account, no cookies required, no numbers leave your device.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3ab4b"/><path d="M16 6v20M10 10.5l12 11M22 10.5l-12 11M16 6l-3 3M16 6l3 3M16 26l-3-3M16 26l3-3" stroke="#0b262c" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span>KYKK STUDIO</span>
+    </div>
+    <p class="footer-legal">These results are planning estimates based on the numbers you enter and are not tax, accounting or legal advice. Fees vary by region, category and plan; returns, refunds, VAT/GST and Etsy Offsite Ads are not included. Etsy and Shopify are trademarks of their respective owners; KYKK Studio is not affiliated with either. © 2026 KYKK Studio.</p>
+    <div class="footer-links">
+      <a class="footer-link" href="../">True Hourly Rate Calculator (free) <span aria-hidden="true">→</span></a>
+      <a class="footer-link" href="https://payhip.com/b/UmrTx?utm_source=discount_margin_calc&amp;utm_medium=footer&amp;utm_campaign=cross_sell" target="_blank" rel="noopener">Freelancer Launch &amp; Profit OS 2027 <span aria-hidden="true">→</span></a>
+      <a class="footer-link" href="https://payhip.com/kykkstudio?utm_source=discount_margin_calc&amp;utm_medium=footer&amp;utm_campaign=store" target="_blank" rel="noopener">KYKK Studio store on Payhip <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
