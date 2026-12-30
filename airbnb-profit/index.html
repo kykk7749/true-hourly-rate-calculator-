@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ============================================================
+  KYKK STUDIO — Free Airbnb & STR Host Profit Calculator
+  https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/
+
+  PRODUCT_URL (launching today on Payhip)
+  ------------------------------------------------------------------
+  The "Airbnb & STR Host Profit OS 2027" ($19.99, regular $24.00) is
+  launching today on Payhip. Until its own product page is published,
+  every CTA link carries data-todo-product-url and points at the
+  KYKK Studio Payhip store:
+
+    1) app.js holds the single constant PRODUCT_URL
+       (https://payhip.com/kykkstudio). It rewrites every
+       a[data-todo-product-url] link at load time, keeping its UTM
+       content tag.
+    2) The fallback hrefs in this file point at the same store URL.
+    3) Once the Payhip product page is live, replace PRODUCT_URL in
+       app.js and the fallback hrefs here with the product URL, then
+       swap data-todo-product-url -> data-product-url.
+  ============================================================
+-->
+<title>Free Airbnb Profit Calculator — What STR Hosts Keep | KYKK Studio</title>
+<meta name="description" content="See what you really keep per booked night. Free Airbnb &amp; STR profit calculator: host fees, cleaning, fixed costs, break-even occupancy and break-even nightly rate.">
+<link rel="canonical" href="https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/">
+<meta name="theme-color" content="#0b262c">
+<meta name="robots" content="index, follow">
+<meta name="author" content="KYKK Studio">
+<meta name="keywords" content="airbnb profit calculator, airbnb calculator, short term rental calculator, STR profit calculator, airbnb host fees, airbnb break even calculator, vacation rental profit calculator, occupancy calculator, vrbo fee calculator, airbnb net profit">
+
+<!-- Social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KYKK Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/">
+<meta property="og:title" content="Free Airbnb &amp; STR Profit Calculator — What You Really Keep">
+<meta property="og:description" content="You charge $180 a night. At 60% occupancy you keep $41.93 per booked night. See your true monthly net profit, break-even occupancy and break-even nightly rate. Free, no sign-up.">
+<meta property="og:image" content="https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Airbnb &amp; STR Profit Calculator by KYKK Studio — $3,690 gross booking revenue vs $754.80 net profit, $41.93 per booked night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Airbnb &amp; STR Profit Calculator — What You Really Keep">
+<meta name="twitter:description" content="Type your nightly rate, occupancy and real costs. See your true profit per booked night, what is left each month, and the nights or rate you need to hit your goal.">
+<meta name="twitter:image" content="https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/og-preview.png">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Airbnb & STR Host Profit Calculator",
+  "url": "https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "KYKK Studio", "url": "https://payhip.com/kykkstudio" },
+  "description": "Free interactive calculator for Airbnb and short-term rental hosts that shows true monthly net profit after host fees, cleaning costs, maintenance and tax reserves and fixed costs, true profit per booked night, effective hourly rate, break-even occupancy and break-even nightly rate."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "KYKK Studio Free Tools", "item": "https://kykk7749.github.io/true-hourly-rate-calculator-/" },
+    { "@type": "ListItem", "position": 2, "name": "Airbnb & STR Host Profit Calculator", "item": "https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this Airbnb profit calculator really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calculator on this page is 100% free, needs no sign-up or email, and runs entirely in your browser. Nothing you type is stored or sent anywhere." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the Airbnb and Vrbo host fee presets include?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Airbnb split-fee charges hosts a 3% service fee (the guest pays a separate guest service fee on top of your rate, which is not your cost). Airbnb host-only charges the host 15% and guests see no separate service fee. Vrbo is set at an 8% host fee on the booking total. Fees vary by region, plan and pricing model, so check your own dashboard and switch to Custom if your effective fee differs." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which costs belong in monthly fixed costs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every cost you pay whether or not a guest books: mortgage or rent, utilities and internet, insurance, HOA dues and any other recurring cost such as software subscriptions or a lawn and pool service. These are what your booked nights have to cover before you make a dollar of profit." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are cleaning fees and cleaning costs handled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The cleaning fee you charge the guest is revenue, and the host fee applies to it. The cleaning cost is paid to your cleaner on every turnover, whether the stay is two nights or two weeks. Turnovers per month equal booked nights divided by average stay length, which is why short stays can quietly eat your profit." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maintenance and tax reserve?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A percentage of booking revenue you set aside for repairs, supplies and restocking, and any lodging or occupancy tax you remit yourself. Taxes that the platform collects and remits on your behalf are not part of this revenue and are not included in the calculation. Income tax is not included either." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is break-even occupancy calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each booked night adds a contribution equal to (1 minus host fee minus reserve) times your nightly rate, plus its share of the net cleaning fee (cleaning fee charged minus cleaning cost, divided by average stay length). Break-even nights equals monthly fixed costs divided by that contribution per night, and break-even occupancy is those nights out of a 30-night month." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the break-even nightly rate calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It asks what rate would leave zero net profit at your current booked nights and average stay length: fixed costs plus cleaning costs, minus the after-fee and after-reserve cleaning fees you collect, all divided by (1 minus host fee minus reserve) times booked nights. Raise your actual rate above that number (or cut costs) and you beat break-even." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the effective hourly rate and is my data saved?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Effective hourly rate divides your monthly net profit by the hours you put into hosting: messages, turnover coordination, restocking and maintenance. Cleaning labour is already counted as a cleaning cost if you pay someone. Your data is never saved or sent: every calculation happens inside your browser, with no account and no cookies required." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="KYKK Studio — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3ab4b"/><path d="M16 6v20M10 10.5l12 11M22 10.5l-12 11M16 6l-3 3M16 6l3 3M16 26l-3-3M16 26l3-3" stroke="#0b262c" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">KYKK STUDIO</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#os">Profit OS 2027</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="header-chip">Free · No sign-up</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">For Airbnb &amp; short-term rental hosts</span>
+      <h1>You charge $180/night. <span class="hl">You actually keep much less.</span></h1>
+      <p class="hero-sub">Type your nightly rate, occupancy and real costs. See your <strong>true profit per booked night</strong>, what is actually left each month — and how many nights (or how high a rate) you need to hit your goal.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">Airbnb &amp; Vrbo fee presets</span>
+        <span class="hero-chip">Break-even occupancy &amp; rate</span>
+        <span class="hero-chip">Real-time results</span>
+        <span class="hero-chip">100% free · No sign-up</span>
+        <span class="hero-chip">Nothing stored or sent</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="calc-section" id="calculator" aria-labelledby="calc-heading">
+    <div class="wrap">
+      <h2 id="calc-heading" class="sr-only">Free Airbnb and short-term rental profit calculator</h2>
+      <div class="calc-grid">
+
+        <!-- INPUTS -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-num" aria-hidden="true">1</span>
+            <h3 class="panel-title">Your listing numbers</h3>
+          </div>
+
+          <div class="field-grid field-grid--3">
+            <div class="field">
+              <label for="rate">Nightly rate</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="rate" type="number" min="0" step="1" value="180" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="nights">Nights booked <span class="hint">/ month</span></label>
+              <div class="input-wrap">
+                <input id="nights" type="number" min="0" max="31" step="0.5" value="18" inputmode="decimal" autocomplete="off">
+                <span class="unit">nights</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="stayLen">Avg stay length</label>
+              <div class="input-wrap">
+                <input id="stayLen" type="number" min="1" max="60" step="1" value="3" inputmode="numeric" autocomplete="off">
+                <span class="unit">nights</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field slider-field">
+            <label for="occRange">Occupancy rate <span class="hint">(of a 30-night month)</span></label>
+            <div class="discount-row">
+              <input id="occRange" type="range" min="0" max="100" step="1" value="60" aria-label="Occupancy percent slider">
+              <div class="val-box input-wrap input-wrap--pct">
+                <input id="occNum" type="number" min="0" max="100" step="1" value="60" inputmode="numeric" autocomplete="off" aria-label="Occupancy percent">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="range-ends pad" aria-hidden="true"><span>0%</span><span>100%</span></div>
+            <p class="free-ship-note" id="occNote">—</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panel-head">
+            <span class="panel-num" aria-hidden="true">2</span>
+            <h3 class="panel-title">Fees, cleaning &amp; costs</h3>
+          </div>
+
+          <div class="field preset-field">
+            <span class="field-label" id="presetLabel">Platform host fee preset</span>
+            <div class="preset-group" role="group" aria-labelledby="presetLabel">
+              <button type="button" class="preset-btn" data-preset="airbnb_split" aria-pressed="true">Airbnb<span class="preset-sub">Split-fee · 3%</span></button>
+              <button type="button" class="preset-btn" data-preset="airbnb_host" aria-pressed="false">Airbnb<span class="preset-sub">Host-only · 15%</span></button>
+              <button type="button" class="preset-btn" data-preset="vrbo" aria-pressed="false">Vrbo<span class="preset-sub">Host fee · 8%</span></button>
+              <button type="button" class="preset-btn" data-preset="custom" aria-pressed="false">Custom<span class="preset-sub">Your own %</span></button>
+            </div>
+            <p class="fee-summary" id="feeSummary"></p>
+            <div class="custom-fee" id="customFeeRow" hidden>
+              <div class="field">
+                <label for="customFeePct">Host fee rate <span class="hint">(% of gross booking revenue)</span></label>
+                <div class="input-wrap input-wrap--pct">
+                  <input id="customFeePct" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px">
+            <div class="field">
+              <label for="cleanFee">Cleaning fee charged to guest</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="cleanFee" type="number" min="0" step="1" value="75" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cleanCost">Cleaning cost per turnover</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="cleanCost" type="number" min="0" step="1" value="90" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label for="reservePct">Maintenance, supplies &amp; tax reserve <span class="hint">(% of booking revenue)</span></label>
+            <div class="input-wrap input-wrap--pct">
+              <input id="reservePct" type="number" min="0" max="100" step="0.5" value="5" inputmode="decimal" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="subhead">
+            <span class="subhead-title">Monthly fixed costs</span>
+            <span class="fixed-total" id="fixedTotal">—</span>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="fixedRent">Mortgage / rent</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="fixedRent" type="number" min="0" step="10" value="1600" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedUtil">Utilities &amp; internet</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="fixedUtil" type="number" min="0" step="10" value="260" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedIns">Insurance</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="fixedIns" type="number" min="0" step="10" value="130" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedOther">HOA / other</label>
+              <div class="input-wrap input-wrap--pre">
+                <span class="unit unit--pre">$</span>
+                <input id="fixedOther" type="number" min="0" step="10" value="110" inputmode="decimal" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <p class="example-note" style="margin-top:8px">Paid whether or not a guest books — your nights have to cover these first.</p>
+
+          <div class="divider"></div>
+
+          <div class="panel-head">
+            <span class="panel-num" aria-hidden="true">3</span>
+            <h3 class="panel-title">Your target &amp; your time</h3>
+          </div>
+
+          <div class="field">
+            <label for="target">Target monthly net profit</label>
+            <div class="input-wrap input-wrap--pre">
+              <span class="unit unit--pre">$</span>
+              <input id="target" type="number" min="0" step="50" value="1500" inputmode="decimal" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field slider-field">
+            <label for="hoursRange">Hours you work per month <span class="hint">(messages, turnovers, restocking — cleaning labour is already a cost)</span></label>
+            <div class="discount-row">
+              <input id="hoursRange" type="range" min="0" max="100" step="1" value="20" aria-label="Hours worked per month slider">
+              <div class="val-box val-box--hrs input-wrap">
+                <input id="hoursNum" type="number" min="0" max="200" step="1" value="20" inputmode="numeric" autocomplete="off" aria-label="Hours worked per month">
+                <span class="unit">hrs</span>
+              </div>
+            </div>
+            <div class="range-ends pad" aria-hidden="true"><span>0 hrs</span><span>100 hrs</span></div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-top">
+            <span class="result-label">LIVE DIAGNOSIS</span>
+            <span class="badge badge--squeeze" id="resultBadge"><span id="badgeText">BELOW YOUR TARGET</span></span>
+          </div>
+
+          <p class="empty-note" id="emptyNote">Enter a nightly rate above $0 to start the diagnosis.</p>
+
+          <div class="hero-stat">
+            <div class="hero-stat-label">Actual monthly net profit</div>
+            <div class="hero-stat-value num" id="netProfit">—</div>
+            <div class="hero-stat-sub" id="netSub">—</div>
+          </div>
+
+          <div class="margin-compare">
+            <div class="mcard">
+              <div class="mcard-label">True profit per booked night</div>
+              <div class="mcard-value num" id="perNight">—</div>
+              <div class="mcard-pct" id="perNightSub">—</div>
+            </div>
+            <div class="mcard is-event" id="hourlyCard">
+              <div class="mcard-label">Effective hourly rate <span class="mcard-tag" id="hoursTag">20 HRS/MO</span></div>
+              <div class="mcard-value num" id="hourlyRate">—</div>
+              <div class="mcard-pct" id="hourlySub">—</div>
+            </div>
+          </div>
+
+          <div class="shock" id="shockBox">
+            <div class="shock-main" id="shockMain">—</div>
+            <div class="shock-sub" id="shockSub"></div>
+          </div>
+
+          <div class="warn-banner" id="warnBanner" role="status">
+            <span class="warn-icon" aria-hidden="true">⚠</span>
+            <div class="warn-text" id="warnText"></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini">
+              <div class="mini-label">Gross booking revenue</div>
+              <div class="mini-value num" id="miniGross">—</div>
+              <div class="mini-sub" id="miniGrossSub">—</div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">All deductions</div>
+              <div class="mini-value num" id="miniDeductions">—</div>
+              <div class="mini-sub" id="miniDedSub">—</div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Break-even occupancy</div>
+              <div class="mini-value num" id="miniBeOcc">—</div>
+              <div class="mini-sub" id="miniBeOccSub">—</div>
+            </div>
+            <div class="mini">
+              <div class="mini-label">Break-even nightly rate</div>
+              <div class="mini-value num" id="miniBeRate">—</div>
+              <div class="mini-sub" id="miniBeRateSub">—</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">Where each booking dollar goes — per booked night vs per month</div>
+            <div id="chartSvg" class="chart-svg" role="img" aria-label="Stacked bar chart showing gross booking revenue split into platform host fee, cleaning cost, reserve, monthly fixed costs and net profit or loss"></div>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-dot" style="background:#e3ab4b"></span>Platform host fee</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#7fc8bb"></span>Cleaning cost</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d9774c"></span>Reserve</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#2f9484"></span>Fixed costs</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#33b58a"></span>Net profit</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#e0503c"></span>Loss</span>
+            </div>
+            <div class="breakdown">
+              <div class="bd-col">
+                <h4>Per booked night</h4>
+                <div id="bdNight"></div>
+              </div>
+              <div class="bd-col">
+                <h4>Per month</h4>
+                <div id="bdMonth"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="action-btn action-btn--primary" id="copyBtn">Copy summary</button>
+            <button type="button" class="action-btn" id="resetBtn">Reset to defaults</button>
+            <span class="copy-note" id="copyNote" role="status"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section--alt" id="how" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">How it works</span>
+        <h2 id="how-heading" class="section-title">Three lines of math, and the nightly rate stops telling the whole story</h2>
+        <p class="section-sub">Platform fees follow your booking subtotal, cleaning is paid every turnover, and fixed costs land every month whether a guest books or not.</p>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h3><span class="formula-step">1</span>Gross booking revenue</h3>
+          <div class="formula-code">Nightly rate × Nights booked<br>+ Cleaning fee × Turnovers<br>Turnovers = Nights ÷ Avg stay</div>
+          <p>What guests pay you before any deduction: the nightly subtotal plus the cleaning fees you collect. A 3-night average stay at 18 nights a month means 6 turnovers — and 6 cleaning fees in and out.</p>
+        </div>
+        <div class="formula-card">
+          <h3><span class="formula-step">2</span>What actually comes out</h3>
+          <div class="formula-code">Host fee % × Gross<br>+ Cleaning cost × Turnovers<br>+ Reserve % × Gross<br>+ Monthly fixed costs</div>
+          <p>Host fee is the platform's cut (3% Airbnb split-fee, 15% host-only, 8% Vrbo, or your own). The reserve covers repairs, supplies and taxes you remit. Fixed costs are mortgage or rent, utilities, insurance and HOA.</p>
+        </div>
+        <div class="formula-card">
+          <h3><span class="formula-step">3</span>Net profit &amp; break-even</h3>
+          <div class="formula-code">Net = Gross − every deduction<br>Break-even nights = Fixed costs ÷<br>contribution per booked night</div>
+          <p>Each booked night adds its own contribution (after-fee and after-reserve rate + net cleaning fee share). Break-even occupancy is those nights out of a 30-night month. Break-even rate answers: what would I have to charge at my current nights?</p>
+        </div>
+      </div>
+
+      <div class="caution-box">
+        <span class="caution-icon" aria-hidden="true">⚠️</span>
+        <p><strong>Good to know.</strong> This is a planning estimate based on the numbers you type, not tax, accounting or legal advice. Fees vary by region, plan and pricing model; income tax, loan principal, guest refunds, damage, dynamic-pricing tools and seasonal swings are not included. Switch to <strong>Custom</strong> to enter your exact effective host fee rate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA — PROFIT OS 2027 ============ -->
+  <section class="cta-section" id="os" aria-labelledby="cta-heading">
+    <div class="wrap cta-inner">
+      <div>
+        <span class="section-eyebrow">From one listing to your whole portfolio</span>
+        <h2 id="cta-heading" class="section-title">This free check covers one listing.<br>Run every booking in one place.</h2>
+        <p class="cta-copy"><strong>Airbnb &amp; STR Host Profit OS 2027</strong> is the complete Excel &amp; Google Sheets kit built around the exact math you just used — every listing, every month of the year. <strong>Launching today on Payhip</strong> at $19.99 (regular $24.00).</p>
+        <ul class="cta-list">
+          <li><span class="tick">✓</span><span>Listing Pricer — nightly rate, cleaning fee and Airbnb &amp; Vrbo host fee presets</span></li>
+          <li><span class="tick">✓</span><span>Occupancy &amp; Break-Even Planner — the nights and rate each listing needs for your target</span></li>
+          <li><span class="tick">✓</span><span>12-Month Profit Tracker — fixed costs, reserves and true profit per booked night</span></li>
+          <li><span class="tick">✓</span><span>2027 Fee Reference, live Dashboard charts and a Quick-Start Playbook (PDF)</span></li>
+        </ul>
+      </div>
+      <div class="cta-card">
+        <span class="cta-card-tag">LAUNCHING TODAY ON PAYHIP · 2027 EDITION</span>
+        <h3>Airbnb &amp; STR Host Profit OS 2027</h3>
+        <p>Excel + Google Sheets workbook, fee reference and Quick-Start Playbook. No macros, no subscription.</p>
+        <div class="cta-price">$19.99 <small>one-time · regular $24.00</small></div>
+        <ul class="cta-compare" aria-label="What is in the kit">
+          <li><span class="tick">✓</span><span>Works in Excel and Google Sheets</span></li>
+          <li><span class="tick">✓</span><span>Built-in Airbnb &amp; Vrbo fee presets, editable for any platform</span></li>
+          <li><span class="tick">✓</span><span>Instant download · No subscription</span></li>
+        </ul>
+        <a class="btn btn-gold" href="https://payhip.com/kykkstudio?utm_source=airbnb_profit_calc&amp;utm_medium=free_calculator&amp;utm_campaign=str_profit_os_2027&amp;utm_content=main_cta" data-todo-product-url="true" target="_blank" rel="noopener">
+          Get the Profit OS 2027 — $19.99 <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="cta-fine">Launching today on Payhip · one-time purchase · instant download · regular price $24.00.</p>
+        <div class="cta-sublinks">
+          <a class="cta-sublink" href="https://payhip.com/b/MeukO?utm_source=airbnb_profit_calc&amp;utm_medium=free_calculator&amp;utm_campaign=cross_sell&amp;utm_content=etsy_profit_os" target="_blank" rel="noopener">
+            <span>Etsy &amp; Shopify Seller Profit OS 2027 <small>Profit, margin &amp; pricing kit · $17.99</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="cta-sublink" href="../discount-margin/" rel="noopener">
+            <span>Discount &amp; Free Shipping Profit Calculator <small>Free tool for Etsy &amp; Shopify sellers</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="cta-sublink" href="../" rel="noopener">
+            <span>True Hourly Rate Calculator <small>Free tool for freelancers &amp; agencies</small></span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 id="faq-heading" class="section-title">Questions, answered</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is this Airbnb profit calculator really free?</summary>
+          <p>Yes. The calculator on this page is 100% free, needs no sign-up or email, and runs entirely in your browser. Nothing you type is stored or sent anywhere.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What do the Airbnb and Vrbo host fee presets include?</summary>
+          <p>Airbnb split-fee charges hosts a 3% service fee (the guest pays a separate guest service fee on top of your rate, which is not your cost). Airbnb host-only charges the host 15% and guests see no separate service fee. Vrbo is set at an 8% host fee on the booking total. Fees vary by region, plan and pricing model, so check your own dashboard and switch to Custom if your effective fee differs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which costs belong in monthly fixed costs?</summary>
+          <p>Every cost you pay whether or not a guest books: mortgage or rent, utilities and internet, insurance, HOA dues and any other recurring cost such as software subscriptions or a lawn and pool service. These are what your booked nights have to cover before you make a dollar of profit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are cleaning fees and cleaning costs handled?</summary>
+          <p>The cleaning fee you charge the guest is revenue, and the host fee applies to it. The cleaning cost is paid to your cleaner on every turnover, whether the stay is two nights or two weeks. Turnovers per month equal booked nights divided by average stay length, which is why short stays can quietly eat your profit.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the maintenance and tax reserve?</summary>
+          <p>A percentage of booking revenue you set aside for repairs, supplies and restocking, and any lodging or occupancy tax you remit yourself. Taxes that the platform collects and remits on your behalf are not part of this revenue and are not included in the calculation. Income tax is not included either.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is break-even occupancy calculated?</summary>
+          <p>Each booked night adds a contribution equal to (1 minus host fee minus reserve) times your nightly rate, plus its share of the net cleaning fee (cleaning fee charged minus cleaning cost, divided by average stay length). Break-even nights equals monthly fixed costs divided by that contribution per night, and break-even occupancy is those nights out of a 30-night month.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the break-even nightly rate calculated?</summary>
+          <p>It asks what rate would leave zero net profit at your current booked nights and average stay length: fixed costs plus cleaning costs, minus the after-fee and after-reserve cleaning fees you collect, all divided by (1 minus host fee minus reserve) times booked nights. Raise your actual rate above that number (or cut costs) and you beat break-even.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the effective hourly rate and is my data saved?</summary>
+          <p>Effective hourly rate divides your monthly net profit by the hours you put into hosting: messages, turnover coordination, restocking and maintenance. Cleaning labour is already counted as a cleaning cost if you pay someone. Your data is never saved or sent: every calculation happens inside your browser, with no account and no cookies required.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3ab4b"/><path d="M16 6v20M10 10.5l12 11M22 10.5l-12 11M16 6l-3 3M16 6l3 3M16 26l-3-3M16 26l3-3" stroke="#0b262c" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span>KYKK STUDIO</span>
+    </div>
+    <p class="footer-legal">These results are planning estimates based on the numbers you enter and are not tax, accounting or legal advice. Fees and taxes vary by region, platform, plan and pricing model; income tax, loan principal, guest refunds, damage and seasonal swings are not included. Airbnb and Vrbo are trademarks of their respective owners; KYKK Studio is not affiliated with either. © 2026 KYKK Studio.</p>
+    <div class="footer-links">
+      <a class="footer-link" href="../">True Hourly Rate Calculator (free) <span aria-hidden="true">→</span></a>
+      <a class="footer-link" href="../discount-margin/">Discount &amp; Free Shipping Profit Calculator (free) <span aria-hidden="true">→</span></a>
+      <a class="footer-link" href="https://payhip.com/kykkstudio?utm_source=airbnb_profit_calc&amp;utm_medium=footer&amp;utm_campaign=store" target="_blank" rel="noopener">KYKK Studio store on Payhip <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
