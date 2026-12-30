@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kykk7749.github.io/true-hourly-rate-calculator/sitemap.xml

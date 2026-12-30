@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Hourly Rate Calculator — Free Freelance Rate Check | KYKK Studio</title>
+<meta name="description" content="Free interactive calculator that shows what you really earn per hour after unbilled admin hours, taxes, platform fees and overhead — and what you should charge instead. No sign-up, runs in your browser.">
+<link rel="canonical" href="https://kykk7749.github.io/true-hourly-rate-calculator/">
+<meta name="theme-color" content="#0b262c">
+<meta name="robots" content="index, follow">
+<meta name="author" content="KYKK Studio">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KYKK Studio">
+<meta property="og:url" content="https://kykk7749.github.io/true-hourly-rate-calculator/">
+<meta property="og:title" content="True Hourly Rate Calculator — What do you really earn per hour?">
+<meta property="og:description" content="Quoted $120/hr? After hidden hours, fees and tax most freelancers keep about half. Type your numbers and see your true hourly rate, free and instantly.">
+<meta property="og:image" content="https://kykk7749.github.io/true-hourly-rate-calculator/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="True Hourly Rate Calculator by KYKK Studio — quoted $120 per hour vs $55.15 actually kept">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="True Hourly Rate Calculator — What do you really earn per hour?">
+<meta name="twitter:description" content="Free, no sign-up: see your true hourly rate after hidden hours, fees, taxes and overhead — and the rate you should actually charge.">
+<meta name="twitter:image" content="https://kykk7749.github.io/true-hourly-rate-calculator/og-preview.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="styles.css" as="style">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "True Hourly Rate Calculator",
+  "url": "https://kykk7749.github.io/true-hourly-rate-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "KYKK Studio" },
+  "description": "Free interactive calculator that shows a freelancer's true hourly rate after non-billable hours, tax reserve, platform fees and overhead, with a target quote recommendation."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this calculator really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calculator on this page is completely free, needs no account, and runs entirely in your browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as non-billable hours?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any time you spend on a project that you cannot invoice: admin, emails, kick-off calls, revisions, scope questions and chasing invoices are the usual suspects." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the true hourly rate calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Start from the project revenue, subtract the platform or payment fee and the overhead allocated to the project, then set aside the tax reserve on the profit. Divide what is left by billable plus non-billable hours." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is tax calculated on revenue or on profit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This calculator sets the tax reserve on profit after fees and overhead, the same way the spreadsheet toolkit does. It is a simplified planning estimate, not tax advice." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Excel and Google Sheets?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This page is a quick single-project check. The full True Hourly Rate & Client Profitability Calculator is an Excel workbook that also opens in Google Sheets, with no macros and no subscription." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type saved or uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation happens in your browser. Nothing you type is stored, sent or shared." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="KYKK Studio — back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#e3ab4b"/>
+          <path d="M17.6 7.5v2.1c2.2.3 3.9 1.5 4.7 3.4l-2.4 1.3c-.5-1.1-1.5-1.8-2.9-1.8-1.6 0-2.7.8-2.7 1.9 0 1 .8 1.6 2.9 2.1 3 .7 4.7 1.8 4.7 4.3 0 2.5-1.9 4.1-4.6 4.5v2.1h-2v-2.1c-2.6-.4-4.5-1.8-5.3-3.9l2.5-1.3c.6 1.3 1.7 2.1 3.3 2.1 1.7 0 2.8-.8 2.8-2 0-1.1-.8-1.7-3.1-2.2-2.9-.7-4.5-1.8-4.5-4.2 0-2.4 1.8-3.9 4.4-4.3V7.5h2.2z" fill="#0b262c"/>
+        </svg>
+      </span>
+      <span class="brand-name">KYKK Studio</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#calculator">Calculator</a>
+      <a href="#toolkit">Full Toolkit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="header-chip">Free · No sign-up</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">For freelancers, consultants &amp; small agencies</p>
+      <h1>Know what you <span class="hl">really</span> earn per hour.</h1>
+      <p class="hero-sub">You quote an hourly rate. Then come the unbilled emails, revisions, fees, tools and tax. Type your numbers below and see your <strong>true hourly rate</strong> — and the rate you should actually be charging.</p>
+      <ul class="hero-chips" aria-label="Highlights">
+        <li>1-minute check</li>
+        <li>No sign-up, no email</li>
+        <li>Runs in your browser</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="calc-section" id="calculator" aria-labelledby="calc-heading">
+    <div class="wrap">
+      <h2 class="sr-only" id="calc-heading">True hourly rate calculator</h2>
+
+      <div class="calc-shell">
+        <!-- INPUTS -->
+        <form class="panel inputs" id="calcForm" novalidate autocomplete="off">
+          <div class="panel-head">
+            <span class="step-pill">Your numbers</span>
+            <button type="button" class="link-btn" id="resetBtn">Reset to example</button>
+          </div>
+
+          <fieldset class="group">
+            <legend><span class="num">1</span>How do you charge?</legend>
+            <div class="segmented" role="group" aria-label="Quote type">
+              <button type="button" class="seg-btn is-active" id="modeHourly" data-mode="hourly" aria-pressed="true">Hourly rate</button>
+              <button type="button" class="seg-btn" id="modeProject" data-mode="project" aria-pressed="false">Project fee</button>
+            </div>
+            <label class="field" for="amountInput">
+              <span class="field-label" id="amountLabel">Quoted hourly rate</span>
+              <span class="input-wrap">
+                <span class="affix" aria-hidden="true">$</span>
+                <input type="number" id="amountInput" name="amount" inputmode="decimal" step="0.01" min="0" value="120" aria-describedby="amountHint">
+                <span class="suffix" id="amountSuffix">/hr</span>
+              </span>
+              <span class="hint" id="amountHint">What a client sees on your quote.</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="num">2</span>How long will this take?</legend>
+            <div class="two-col">
+              <label class="field" for="billableInput">
+                <span class="field-label">Billable hours</span>
+                <span class="input-wrap">
+                  <input type="number" id="billableInput" name="billable" inputmode="decimal" step="1" min="1" value="30">
+                  <span class="suffix">h</span>
+                </span>
+                <span class="hint">Hours you can actually invoice.</span>
+              </label>
+              <label class="field" for="nonBillableInput">
+                <span class="field-label">Non-billable hours</span>
+                <span class="input-wrap">
+                  <input type="number" id="nonBillableInput" name="nonBillable" inputmode="decimal" step="1" min="0" value="14">
+                  <span class="suffix">h</span>
+                </span>
+                <span class="hint">Admin, emails, revisions, chasing invoices.</span>
+              </label>
+            </div>
+            <p class="derived-line" id="timeShare">Unbilled time = 31.8% of the 44 h you will actually spend.</p>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="num">3</span>What comes off the top?</legend>
+            <div class="two-col">
+              <label class="field" for="taxInput">
+                <span class="field-label">Tax reserve</span>
+                <span class="input-wrap">
+                  <input type="number" id="taxInput" name="tax" inputmode="decimal" step="1" min="0" max="80" value="25">
+                  <span class="suffix">%</span>
+                </span>
+                <span class="hint">Set aside from profit.</span>
+              </label>
+              <label class="field" for="feeInput">
+                <span class="field-label">Platform / payment fee</span>
+                <span class="input-wrap">
+                  <input type="number" id="feeInput" name="fee" inputmode="decimal" step="0.5" min="0" max="50" value="5">
+                  <span class="suffix">%</span>
+                </span>
+                <span class="hint">Marketplace or processor cut.</span>
+              </label>
+              <label class="field" for="overheadInput">
+                <span class="field-label">Overhead &amp; tools</span>
+                <span class="input-wrap">
+                  <span class="affix" aria-hidden="true">$</span>
+                  <input type="number" id="overheadInput" name="overhead" inputmode="decimal" step="10" min="0" value="200">
+                  <span class="suffix">/month</span>
+                </span>
+                <span class="hint">Software, gear, insurance, workspace.</span>
+              </label>
+              <label class="field" for="weeksInput">
+                <span class="field-label">Project length</span>
+                <span class="input-wrap">
+                  <input type="number" id="weeksInput" name="weeks" inputmode="decimal" step="1" min="0" value="4">
+                  <span class="suffix">weeks</span>
+                </span>
+                <span class="hint">Used to share monthly overhead.</span>
+              </label>
+            </div>
+            <p class="derived-line" id="overheadShare">Overhead charged to this project: $184.62</p>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend><span class="num">4</span>What do you want to take home?</legend>
+            <label class="field" for="targetInput">
+              <span class="field-label">Target net rate</span>
+              <span class="input-wrap">
+                <span class="affix" aria-hidden="true">$</span>
+                <input type="number" id="targetInput" name="target" inputmode="decimal" step="5" min="0" value="70">
+                <span class="suffix">/hr</span>
+              </span>
+              <span class="hint">Your take-home per hour of real work — used for the quote recommendation.</span>
+            </label>
+          </fieldset>
+
+          <p class="privacy-note">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2a4 4 0 0 0-4 4v2H5a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 15 8h-1V6a4 4 0 0 0-4-4zm2.5 6h-5V6a2.5 2.5 0 0 1 5 0v2z" fill="currentColor"/></svg>
+            Updates as you type. Nothing you enter leaves your browser.
+          </p>
+        </form>
+
+        <!-- RESULTS -->
+        <div class="panel results" id="results" aria-live="polite">
+          <div class="results-top">
+            <span class="results-kicker">Your rate reality check</span>
+            <span class="badge" id="severityBadge">Severe leak</span>
+          </div>
+
+          <div class="compare">
+            <div class="compare-cell">
+              <p class="compare-label" id="quotedLabel">You quote</p>
+              <p class="compare-value compare-value--quoted" id="quotedValue">$120.00<span>/hr</span></p>
+              <p class="compare-note" id="quotedNote">Billable hours only</p>
+            </div>
+            <div class="compare-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="compare-cell">
+              <p class="compare-label">You actually keep</p>
+              <p class="compare-value compare-value--true" id="trueValue">$55.15<span>/hr</span></p>
+              <p class="compare-note" id="trueNote">after everything, per real hour</p>
+            </div>
+          </div>
+
+          <p class="loss-line" id="lossLine">You lose <strong>$64.85/hr</strong> — <strong>54.0%</strong> of your quote evaporates.</p>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="mini-label">Take-home pay</span>
+              <span class="mini-value" id="takeHomeStat">$2,426</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Real hours spent</span>
+              <span class="mini-value" id="totalHoursStat">44 h</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Hidden hours cost</span>
+              <span class="mini-value" id="hiddenCostStat">$1,680</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 class="chart-title">Where your quoted value goes</h3>
+            <p class="chart-sub" id="chartSub">Every dollar at your quoted rate, split into what you keep and what leaks away.</p>
+            <ul class="chart-list" id="chartList">
+              <li class="chart-row" data-key="takeHome">
+                <span class="chart-swatch" style="background:#33b58a"></span>
+                <span class="chart-name">Take-home pay</span>
+                <span class="chart-bar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" x="0" y="0" width="100" height="10" rx="5"/><rect class="bar-fill" x="0" y="0" width="0" height="10" rx="5" fill="#33b58a"/></svg></span>
+                <span class="chart-val" data-val="takeHome">$0</span>
+                <span class="chart-pct" data-pct="takeHome">0%</span>
+              </li>
+              <li class="chart-row" data-key="tax">
+                <span class="chart-swatch" style="background:#e3ab4b"></span>
+                <span class="chart-name">Tax reserve</span>
+                <span class="chart-bar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" x="0" y="0" width="100" height="10" rx="5"/><rect class="bar-fill" x="0" y="0" width="0" height="10" rx="5" fill="#e3ab4b"/></svg></span>
+                <span class="chart-val" data-val="tax">$0</span>
+                <span class="chart-pct" data-pct="tax">0%</span>
+              </li>
+              <li class="chart-row" data-key="fees">
+                <span class="chart-swatch" style="background:#5fb7a8"></span>
+                <span class="chart-name">Platform &amp; payment fees</span>
+                <span class="chart-bar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" x="0" y="0" width="100" height="10" rx="5"/><rect class="bar-fill" x="0" y="0" width="0" height="10" rx="5" fill="#5fb7a8"/></svg></span>
+                <span class="chart-val" data-val="fees">$0</span>
+                <span class="chart-pct" data-pct="fees">0%</span>
+              </li>
+              <li class="chart-row" data-key="overhead">
+                <span class="chart-swatch" style="background:#95a9ad"></span>
+                <span class="chart-name">Overhead &amp; tools</span>
+                <span class="chart-bar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" x="0" y="0" width="100" height="10" rx="5"/><rect class="bar-fill" x="0" y="0" width="0" height="10" rx="5" fill="#95a9ad"/></svg></span>
+                <span class="chart-val" data-val="overhead">$0</span>
+                <span class="chart-pct" data-pct="overhead">0%</span>
+              </li>
+              <li class="chart-row" data-key="unpaid">
+                <span class="chart-swatch" style="background:#d4603f"></span>
+                <span class="chart-name">Unpaid time loss</span>
+                <span class="chart-bar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" x="0" y="0" width="100" height="10" rx="5"/><rect class="bar-fill" x="0" y="0" width="0" height="10" rx="5" fill="#d4603f"/></svg></span>
+                <span class="chart-val" data-val="unpaid">$0</span>
+                <span class="chart-pct" data-pct="unpaid">0%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="target-box" id="targetBox">
+            <p class="target-kicker">Target quote recommendation</p>
+            <p class="target-main" id="targetMain">To actually take home $70/hr, charge at least <strong>$150.57/hr</strong>.</p>
+            <p class="target-sub" id="targetSub">That is $30.57/hr more than your current quote (+25.5%). Same hours, same fees, same tax reserve.</p>
+          </div>
+
+          <details class="breakdown">
+            <summary>Show the math</summary>
+            <table class="breakdown-table" aria-label="Calculation breakdown">
+              <tbody>
+                <tr><th scope="row">Project revenue</th><td id="bdRevenue">$3,600.00</td></tr>
+                <tr><th scope="row">Platform / payment fee</th><td id="bdFee">−$180.00</td></tr>
+                <tr><th scope="row">Overhead for this project</th><td id="bdOverhead">−$184.62</td></tr>
+                <tr><th scope="row">Profit before tax</th><td id="bdPretax">$3,235.38</td></tr>
+                <tr><th scope="row">Tax reserve</th><td id="bdTax">−$808.85</td></tr>
+                <tr class="bd-strong"><th scope="row">Take-home pay</th><td id="bdTakeHome">$2,426.54</td></tr>
+                <tr><th scope="row">Billable + non-billable hours</th><td id="bdHours">30 + 14 = 44 h</td></tr>
+                <tr class="bd-strong"><th scope="row">True hourly rate</th><td id="bdTrue">$55.15/hr</td></tr>
+              </tbody>
+            </table>
+            <p class="bd-note">Tax reserve is calculated on profit (after fees and overhead), not on revenue. Figures are estimates for planning only.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- QUICK CTA -->
+      <aside class="quick-cta" aria-label="Full toolkit">
+        <div>
+          <p class="quick-cta-title">This quick check covers <em>one</em> estimate. Need to compare all your clients, retainers, and annual profit leakage?</p>
+          <p class="quick-cta-sub">The full toolkit ranks every client, finds your minimum rate and builds quotes in 30 seconds.</p>
+        </div>
+        <a class="btn btn-gold" href="https://payhip.com/b/f3vqT?utm_source=github_pages&amp;utm_medium=free_calculator&amp;utm_campaign=true_hourly_rate&amp;utm_content=quick_cta">Get the Full Toolkit — $7.99</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section class="leaks" aria-labelledby="leaks-heading">
+    <div class="wrap">
+      <h2 id="leaks-heading" class="section-title">Three leaks quietly shrink every quote you send</h2>
+      <div class="leak-grid">
+        <article class="leak-card">
+          <span class="leak-icon" aria-hidden="true">1</span>
+          <h3>Unpaid hours</h3>
+          <p>Kick-off calls, "quick" extra rounds, emails and chasing the invoice are real work — and none of them appear on the quote.</p>
+        </article>
+        <article class="leak-card">
+          <span class="leak-icon" aria-hidden="true">2</span>
+          <h3>Fees and tax</h3>
+          <p>Marketplaces and payment processors take a cut of every invoice, then the tax reserve has to come out before the money is yours.</p>
+        </article>
+        <article class="leak-card">
+          <span class="leak-icon" aria-hidden="true">3</span>
+          <h3>Overhead</h3>
+          <p>Software, equipment, insurance and workspace keep billing every month — whether the project is finished or not.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT / CTA ============ -->
+  <section class="toolkit" id="toolkit" aria-labelledby="toolkit-heading">
+    <div class="wrap">
+      <div class="toolkit-head">
+        <p class="eyebrow eyebrow--dark">Go from one estimate to your whole business</p>
+        <h2 id="toolkit-heading" class="section-title section-title--light">This is the 2-minute version.<br>The toolkit runs your whole year.</h2>
+        <p class="toolkit-lede">This quick check covers one estimate. Need to compare all your clients, retainers, and annual profit leakage? The <strong>True Hourly Rate &amp; Client Profitability Calculator</strong> is a 5-tab Excel workbook that also opens in Google Sheets — 1,555 live formulas, no macros, no app, one-time price.</p>
+        <ul class="toolkit-stats" aria-label="Toolkit at a glance">
+          <li>5 tabs</li>
+          <li>1,555 formulas</li>
+          <li>5 charts</li>
+          <li>32 sample projects</li>
+          <li>Instant download</li>
+        </ul>
+      </div>
+
+      <div class="table-scroll">
+        <table class="compare-table" aria-label="Free web check compared with the full toolkit">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col">Free web check<br><span class="th-sub">This page</span></th>
+              <th scope="col" class="th-featured">Full Excel &amp; Sheets Toolkit<br><span class="th-sub">$7.99 one-time</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">What it covers</th><td>One project estimate</td><td>All your clients, projects and retainers, year-round</td></tr>
+            <tr><th scope="row">Hourly rate or project fee</th><td class="tick">Included</td><td class="tick">Included</td></tr>
+            <tr><th scope="row">Non-billable hours</th><td>One combined number</td><td>Meetings, revisions and admin/email logged separately, per project</td></tr>
+            <tr><th scope="row">Client profitability ranking</th><td class="dash">—</td><td class="tick">Top-12 leaderboard with GREEN / YELLOW / RED verdicts</td></tr>
+            <tr><th scope="row">Minimum rate finder</th><td>One target rate</td><td class="tick">Floor rate, day rate, retainer simulator + Good / Better / Best tiers</td></tr>
+            <tr><th scope="row">Proposal quote builder</th><td class="dash">—</td><td class="tick">Quote price, deposit + two-milestone schedule, stress test</td></tr>
+            <tr><th scope="row">Tax &amp; fee view</th><td>One project</td><td class="tick">Per-project fee % and tax %, quarterly tax view</td></tr>
+            <tr><th scope="row">Dashboard &amp; charts</th><td class="dash">This page's chart</td><td class="tick">8 KPI cards, 5 charts, hidden-hours breakdown</td></tr>
+            <tr><th scope="row">Works in</th><td>Any browser</td><td class="tick">Excel &amp; Google Sheets — no macros, no subscription</td></tr>
+            <tr class="row-price"><th scope="row">Price</th><td>$0</td><td>$7.99 one-time</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cta-actions">
+        <a class="btn btn-gold btn-xl" href="https://payhip.com/b/f3vqT?utm_source=github_pages&amp;utm_medium=free_calculator&amp;utm_campaign=true_hourly_rate&amp;utm_content=compare_main">
+          Get Full Excel &amp; Sheets Toolkit — $7.99
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="cta-trust">Instant download · One-time price · No subscription</p>
+        <div class="cta-sublinks">
+          <a class="btn btn-ghost-light" href="https://payhip.com/b/MBirU?utm_source=github_pages&amp;utm_medium=free_calculator&amp;utm_campaign=true_hourly_rate&amp;utm_content=free_starter_kit">Try Free Starter Kit ($0)</a>
+          <a class="btn btn-outline-light" href="https://payhip.com/b/z2PaM?utm_source=github_pages&amp;utm_medium=free_calculator&amp;utm_campaign=true_hourly_rate&amp;utm_content=mega_bundle">All-in-One 6-Template Mega Bundle — $14.99 (Save 53%)</a>
+        </div>
+        <p class="cta-fineprint">The free starter kit is the 2027 Mini Budget &amp; Goal Starter Kit (Lite). The Mega Bundle packs six complete 2027 Excel &amp; Sheets templates — money, time, habits and net worth — for $14.99 instead of $31.94 separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq" aria-labelledby="faq-heading">
+    <div class="wrap narrow">
+      <h2 id="faq-heading" class="section-title">Questions, answered</h2>
+      <details class="faq-item" open>
+        <summary>Is this calculator really free?</summary>
+        <p>Yes. The calculator on this page is completely free, needs no account, and runs entirely in your browser. There is nothing to install and no email to enter.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What counts as non-billable hours?</summary>
+        <p>Any time you spend on a project that you cannot invoice: admin, emails, kick-off calls, revisions, scope questions and chasing invoices are the usual suspects. Track a week honestly and the number is often bigger than you expect.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is the true hourly rate calculated?</summary>
+        <p>Start with the project revenue. Subtract the platform or payment fee and the overhead allocated to the project, then set aside the tax reserve on the profit that is left. Divide the remainder by your billable <em>plus</em> non-billable hours. That is what you really earn per hour of your life the project consumes.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is tax calculated on revenue or on profit?</summary>
+        <p>On profit, after fees and overhead — the same approach the spreadsheet toolkit uses. It is a simplified planning estimate, not tax, legal or accounting advice.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work with Excel and Google Sheets?</summary>
+        <p>This page is a quick single-project check. The full <strong>True Hourly Rate &amp; Client Profitability Calculator</strong> is an Excel workbook that also imports cleanly into Google Sheets, with no macros, no add-ins and no subscription.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is anything I type saved or uploaded?</summary>
+        <p>No. Every calculation happens in your browser. Nothing you type is stored, sent or shared.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e3ab4b"/><path d="M17.6 7.5v2.1c2.2.3 3.9 1.5 4.7 3.4l-2.4 1.3c-.5-1.1-1.5-1.8-2.9-1.8-1.6 0-2.7.8-2.7 1.9 0 1 .8 1.6 2.9 2.1 3 .7 4.7 1.8 4.7 4.3 0 2.5-1.9 4.1-4.6 4.5v2.1h-2v-2.1c-2.6-.4-4.5-1.8-5.3-3.9l2.5-1.3c.6 1.3 1.7 2.1 3.3 2.1 1.7 0 2.8-.8 2.8-2 0-1.1-.8-1.7-3.1-2.2-2.9-.7-4.5-1.8-4.5-4.2 0-2.4 1.8-3.9 4.4-4.3V7.5h2.2z" fill="#0b262c"/></svg>
+      </span>
+      <span>KYKK Studio</span>
+    </div>
+    <p class="footer-legal">General information only — not tax, legal or financial advice. Figures are estimates based on the numbers you enter. Sample example is illustrative. © 2026 KYKK Studio.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
