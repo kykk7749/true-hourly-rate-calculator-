@@ -3,19 +3,19 @@
    /airbnb-profit/ · English · USD · Airbnb / Vrbo presets
    Every calculation runs in the browser. Nothing is stored or sent.
 
-   PRODUCT_URL (launching today on Payhip)
+   PRODUCT_URL
    ------------------------------------------------------------------
-   "Airbnb & STR Host Profit OS 2027" ($19.99, regular $24.00) is
-   launching today on Payhip. Until its own product page is published,
-   the single constant below points at the KYKK Studio Payhip store.
-   It rewrites every a[data-todo-product-url] link in index.html at
-   load time, keeping its UTM content tag. Once the product page is
-   live, swap this URL and the fallback hrefs in index.html.
+   "Airbnb & STR Host Profit, Occupancy & Pricing OS 2027" ($19.99,
+   regular $24.00) is live at https://payhip.com/b/e0amX. The single
+   constant below points at that product page. It rewrites every
+   a[data-product-url] link in index.html at load time, keeping its
+   UTM content tag. The fallback hrefs in index.html point at the
+   same product URL.
    ============================================================ */
 (function () {
   "use strict";
 
-  var PRODUCT_URL = "https://payhip.com/kykkstudio";
+  var PRODUCT_URL = "https://payhip.com/b/e0amX";
   var UTM_SOURCE = "airbnb_profit_calc";
   var UTM_MEDIUM = "free_calculator";
   var UTM_CAMPAIGN = "str_profit_os_2027";
@@ -765,9 +765,9 @@
   }
 
   function wireProductLinks() {
-    var links = document.querySelectorAll("a[data-todo-product-url]");
+    var links = document.querySelectorAll("a[data-product-url]");
     Array.prototype.forEach.call(links, function (a) {
-      var content = a.getAttribute("data-todo-product-url") || "main_cta";
+      var content = a.getAttribute("data-product-url") || "main_cta";
       if (content === "true") content = a.getAttribute("data-utm-content") || "main_cta";
       a.setAttribute("href", PRODUCT_URL +
         "?utm_source=" + UTM_SOURCE +

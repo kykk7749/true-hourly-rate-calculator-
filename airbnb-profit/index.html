@@ -8,21 +8,18 @@
   KYKK STUDIO — Free Airbnb & STR Host Profit Calculator
   https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/
 
-  PRODUCT_URL (launching today on Payhip)
+  PRODUCT_URL
   ------------------------------------------------------------------
-  The "Airbnb & STR Host Profit OS 2027" ($19.99, regular $24.00) is
-  launching today on Payhip. Until its own product page is published,
-  every CTA link carries data-todo-product-url and points at the
-  KYKK Studio Payhip store:
+  The "Airbnb & STR Host Profit, Occupancy & Pricing OS 2027"
+  product page is live at https://payhip.com/b/e0amX ($19.99,
+  regular $24.00). Every main CTA link below points at that product
+  page and carries a "data-product-url" attribute.
 
-    1) app.js holds the single constant PRODUCT_URL
-       (https://payhip.com/kykkstudio). It rewrites every
-       a[data-todo-product-url] link at load time, keeping its UTM
-       content tag.
-    2) The fallback hrefs in this file point at the same store URL.
-    3) Once the Payhip product page is live, replace PRODUCT_URL in
-       app.js and the fallback hrefs here with the product URL, then
-       swap data-todo-product-url -> data-product-url.
+  The individual product page is live:
+    1) app.js holds the same URL in PRODUCT_URL (single source — it
+       rewrites every data-product-url link at load time, keeping its
+       UTM content tag).
+    2) The fallback hrefs in this file point at https://payhip.com/b/e0amX.
   ============================================================
 -->
 <title>Free Airbnb Profit Calculator — What STR Hosts Keep | KYKK Studio</title>
@@ -465,7 +462,7 @@
       <div>
         <span class="section-eyebrow">From one listing to your whole portfolio</span>
         <h2 id="cta-heading" class="section-title">This free check covers one listing.<br>Run every booking in one place.</h2>
-        <p class="cta-copy"><strong>Airbnb &amp; STR Host Profit OS 2027</strong> is the complete Excel &amp; Google Sheets kit built around the exact math you just used — every listing, every month of the year. <strong>Launching today on Payhip</strong> at $19.99 (regular $24.00).</p>
+        <p class="cta-copy"><strong>Airbnb &amp; STR Host Profit OS 2027</strong> is the complete Excel &amp; Google Sheets kit built around the exact math you just used — every listing, every month of the year. <strong>One-time purchase on Payhip</strong> — instant download at $19.99 (regular $24.00).</p>
         <ul class="cta-list">
           <li><span class="tick">✓</span><span>Listing Pricer — nightly rate, cleaning fee and Airbnb &amp; Vrbo host fee presets</span></li>
           <li><span class="tick">✓</span><span>Occupancy &amp; Break-Even Planner — the nights and rate each listing needs for your target</span></li>
@@ -474,7 +471,7 @@
         </ul>
       </div>
       <div class="cta-card">
-        <span class="cta-card-tag">LAUNCHING TODAY ON PAYHIP · 2027 EDITION</span>
+        <span class="cta-card-tag">2027 EDITION · INSTANT DOWNLOAD</span>
         <h3>Airbnb &amp; STR Host Profit OS 2027</h3>
         <p>Excel + Google Sheets workbook, fee reference and Quick-Start Playbook. No macros, no subscription.</p>
         <div class="cta-price">$19.99 <small>one-time · regular $24.00</small></div>
@@ -483,10 +480,10 @@
           <li><span class="tick">✓</span><span>Built-in Airbnb &amp; Vrbo fee presets, editable for any platform</span></li>
           <li><span class="tick">✓</span><span>Instant download · No subscription</span></li>
         </ul>
-        <a class="btn btn-gold" href="https://payhip.com/kykkstudio?utm_source=airbnb_profit_calc&amp;utm_medium=free_calculator&amp;utm_campaign=str_profit_os_2027&amp;utm_content=main_cta" data-todo-product-url="true" target="_blank" rel="noopener">
+        <a class="btn btn-gold" href="https://payhip.com/b/e0amX?utm_source=airbnb_profit_calc&amp;utm_medium=free_calculator&amp;utm_campaign=str_profit_os_2027&amp;utm_content=main_cta" data-product-url="main_cta" target="_blank" rel="noopener">
           Get the Profit OS 2027 — $19.99 <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
-        <p class="cta-fine">Launching today on Payhip · one-time purchase · instant download · regular price $24.00.</p>
+        <p class="cta-fine">One-time purchase on Payhip · instant download · regular price $24.00.</p>
         <div class="cta-sublinks">
           <a class="cta-sublink" href="https://payhip.com/b/MeukO?utm_source=airbnb_profit_calc&amp;utm_medium=free_calculator&amp;utm_campaign=cross_sell&amp;utm_content=etsy_profit_os" target="_blank" rel="noopener">
             <span>Etsy &amp; Shopify Seller Profit OS 2027 <small>Profit, margin &amp; pricing kit · $17.99</small></span><span class="arrow" aria-hidden="true">→</span>
