@@ -6,8 +6,8 @@ handles the optional toolkit link on its own, so these posts can stay link-light
 
 Useful links:
 
-- Live tool: https://kykk7749.github.io/true-hourly-rate-calculator/
-- Source: https://github.com/kykk7749/true-hourly-rate-calculator
+- Live tool: https://kykk7749.github.io/true-hourly-rate-calculator-/
+- Source: https://github.com/kykk7749/true-hourly-rate-calculator-
 - Optional primary link if a post needs one: the live tool (not the paid toolkit)
 
 Tone rules for all three posts:
@@ -89,7 +89,7 @@ place and shows:
 Example: $120/hr, 30 billable + 14 unbilled hours, 25% tax reserve, 5% fee, $200/mo
 overhead → about $55/hr actually kept.
 
-Link: https://kykk7749.github.io/true-hourly-rate-calculator/
+Link: https://kykk7749.github.io/true-hourly-rate-calculator-/
 
 It's a one-project check, not a business dashboard. Would love feedback from anyone who
 does project or retainer work — what did I miss? Does the non-billable number match what
@@ -118,8 +118,8 @@ What's inside, technically:
 - SEO extras: Open Graph image, `WebApplication` + `FAQPage` JSON-LD, sitemap and robots.txt
 - Hosted for free on GitHub Pages
 
-Demo: https://kykk7749.github.io/true-hourly-rate-calculator/
-Source: https://github.com/kykk7749/true-hourly-rate-calculator
+Demo: https://kykk7749.github.io/true-hourly-rate-calculator-/
+Source: https://github.com/kykk7749/true-hourly-rate-calculator-
 
 The calculation: revenue − platform fee − allocated overhead → tax reserve on profit →
 divide by billable + non-billable hours. The recommendation solves the same formula backwards
@@ -139,14 +139,14 @@ What do you really earn per hour?
 Type your quote, hidden hours, tax, fees and overhead into this free calculator and see the gap.
 No sign-up, runs in your browser.
 
-https://kykk7749.github.io/true-hourly-rate-calculator/
+https://kykk7749.github.io/true-hourly-rate-calculator-/
 
 **Post B:**
 
 A $120/hr quote with 14 unbilled hours, 25% tax reserve, 5% fees and $200/mo overhead
 is really about $55/hr.
 
-Free 30-second check: https://kykk7749.github.io/true-hourly-rate-calculator/
+Free 30-second check: https://kykk7749.github.io/true-hourly-rate-calculator-/
 
 ---
 

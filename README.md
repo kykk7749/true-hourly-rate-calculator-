@@ -2,7 +2,7 @@
 
 A free, single-page web calculator by **KYKK Studio** that shows freelancers, consultants and small agencies what they *really* earn per hour — after non-billable hours, taxes, platform fees and overhead — and what they should actually charge.
 
-**Live demo:** https://kykk7749.github.io/true-hourly-rate-calculator/
+**Live demo:** https://kykk7749.github.io/true-hourly-rate-calculator-/
 
 ## What it does
 
