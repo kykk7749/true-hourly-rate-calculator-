@@ -3,17 +3,17 @@
    /discount-margin/ · English · USD · Etsy / Shopify presets
    Every calculation runs in the browser. Nothing is stored or sent.
 
-   TODO_PRODUCT_URL
+   PRODUCT_URL
    ------------------------------------------------------------------
-   "Etsy & Shopify Seller Profit OS 2027" ($12.99) is not published yet.
-   Change the single constant below to the live product URL when it is
-   (for example "https://payhip.com/b/XXXXX"). It rewrites every link
-   marked with data-todo-product-url in index.html at load time.
+   "Etsy & Shopify Seller Profit, Margin & Pricing OS 2027" ($17.99) is
+   live at https://payhip.com/b/MeukO. The single constant below is the
+   live product URL. It rewrites every link marked with
+   data-product-url in index.html at load time.
    ============================================================ */
 (function () {
   "use strict";
 
-  var TODO_PRODUCT_URL = "https://payhip.com/kykkstudio";
+  var PRODUCT_URL = "https://payhip.com/b/MeukO";
 
   var PRESETS = {
     etsy: { pct: 9.5, fixed: 0.45 },
@@ -522,10 +522,10 @@
   }
 
   function wireProductLinks() {
-    var links = document.querySelectorAll("a[data-todo-product-url]");
+    var links = document.querySelectorAll("a[data-product-url]");
     Array.prototype.forEach.call(links, function (a) {
-      var content = a.getAttribute("data-todo-product-url") || "cta";
-      a.setAttribute("href", TODO_PRODUCT_URL +
+      var content = a.getAttribute("data-product-url") || "cta";
+      a.setAttribute("href", PRODUCT_URL +
         "?utm_source=discount_margin_calc&utm_medium=free_calculator&utm_campaign=profit_os_2027&utm_content=" + content);
     });
   }
@@ -618,7 +618,7 @@
     window.DiscountMargin = {
       PRESETS: PRESETS,
       DEFAULTS: DEFAULTS,
-      TODO_PRODUCT_URL: TODO_PRODUCT_URL,
+      PRODUCT_URL: PRODUCT_URL,
       compute: compute,
       fmtMoney: fmtMoney,
       fmtPct: fmtPct
