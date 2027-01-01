@@ -10,9 +10,9 @@ Local, static, $0. No JavaScript, no cookies, no trackers, no external fonts.
 - `README.md` — this file.
 - `screenshot_desktop_full.png` (1440×5844) and `screenshot_mobile_full.png` (780×9150 @2x) — Chromium renders of `index.html` used for visual inspection.
 
-## Portfolio URL placeholder
+## Portfolio URL (live)
 
-`https://kykk7749.github.io/portfolio/` — becomes live after publishing this folder to GitHub Pages (repository `portfolio`, branch `main`, root). Alternative: publish as `portfolio/` inside the existing `true-hourly-rate-calculator-` Pages repository → `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/`.
+`https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/` — live since 2027-01-01. Published as the `portfolio/` folder of the public, Pages-enabled repository `kykk7749/true-hourly-rate-calculator-` (branch `main`, root). The separate `kykk7749/portfolio` repository could not be created because the connected GitHub integration token lacks repository-creation permission (`Resource not accessible by integration (createRepository)`), so the planned alternative URL is the one in use.
 
 ## Curated 12 items (source preview → output)
 

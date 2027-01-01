@@ -10,14 +10,14 @@ Prepared 2026-12-31 for the Creative Market `/sell/apply` form. All copy below i
 | --- | --- |
 | Shop / brand name | KYKK Studio |
 | Account email | kykk7749@gmail.com |
-| Portfolio URL | `https://kykk7749.github.io/portfolio/` *(placeholder — becomes live when `downloads/cm_portfolio_site/` is published to GitHub Pages at `/portfolio/`)* |
-| Portfolio URL — alternative | `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/` *(if the folder is published inside the existing Pages repository)* |
+| Portfolio URL | `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/` *(LIVE — GitHub Pages, HTTP 200 and all 12 images verified 2027-01-01 11:10 KST)* |
+| Portfolio URL — short form | `https://kykk7749.github.io/portfolio/` *(not live — a separate `portfolio` repository could not be created with the connected GitHub integration, so the site is published inside the existing Pages repository)* |
 | Portfolio URL — local file for preview | `downloads/cm_portfolio_site/index.html` |
 | Primary category on Creative Market | Templates & Themes → Spreadsheet |
 | Pricing range | $2.99 – $29.99 USD (one-time purchase, instant download) |
 | Number of items showcased in portfolio | 12 (requirement: 10–20 best assets) |
 
-> Before submitting the form, publish the portfolio folder so the URL above resolves, and replace the placeholder with the final live URL.
+> The portfolio is live at `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/` (published 2027-01-01). Use that URL in the Creative Market form.
 
 ---
 
@@ -73,7 +73,7 @@ Prepared 2026-12-31 for the Creative Market `/sell/apply` form. All copy below i
 
 ## 5. Portfolio page contents (what the reviewer will see)
 
-- **URL:** `https://kykk7749.github.io/portfolio/` (placeholder until published)
+- **URL:** `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/` (live, HTTP 200)
 - **Title:** KYKK Studio — Portfolio · Calm, automated Excel & Google Sheets systems for 2027
 - **Headline:** "Calm, automated Excel & Google Sheets systems for 2027."
 - **Gallery:** 12 curated systems in a clean two-column grid. Each tile carries a category label, product title, one-line description, price and a direct "View on Payhip" link to the live listing.
@@ -100,9 +100,9 @@ Prepared 2026-12-31 for the Creative Market `/sell/apply` form. All copy below i
 
 ---
 
-## 6. Publishing the portfolio (next step)
+## 6. Publishing the portfolio (done — 2027-01-01)
 
-1. Create a public GitHub repository named `portfolio` (or a `portfolio/` folder inside the existing Pages repository).
-2. Upload the contents of `downloads/cm_portfolio_site/` (`index.html` and `images/`).
-3. Enable GitHub Pages for the repository (branch `main`, root folder).
-4. Confirm `https://kykk7749.github.io/portfolio/` returns HTTP 200, shows the gallery images and displays `kykk7749@gmail.com`, then use that URL in the Creative Market application.
+1. GitHub repository: `kykk7749/true-hourly-rate-calculator-` (public, GitHub Pages already enabled from `main` / root).
+2. Uploaded the contents of `downloads/cm_portfolio_site/` to the `portfolio/` folder of that repository (commit `55d86f8`).
+3. GitHub Pages rebuilt (`status: built`) → live at `https://kykk7749.github.io/true-hourly-rate-calculator-/portfolio/`.
+4. Verified HTTP 200, all 12 WebP images returned `200 image/webp` and rendered in the browser, `kykk7749@gmail.com` shown in header, About panel and footer. Use that URL in the Creative Market application.
