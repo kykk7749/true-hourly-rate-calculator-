@@ -1,8 +1,23 @@
 # True Hourly Rate Calculator (Free)
 
+[![Open Free Calculator — live demo](https://img.shields.io/badge/Open%20Free%20Calculator-live%20demo-e3ab4b?style=for-the-badge&labelColor=10252a)](https://kykk7749.github.io/true-hourly-rate-calculator-/)
+
 A free, single-page web calculator by **KYKK Studio** that shows freelancers, consultants and small agencies what they *really* earn per hour — after non-billable hours, taxes, platform fees and overhead — and what they should actually charge.
 
-**Live demo:** https://kykk7749.github.io/true-hourly-rate-calculator-/
+**Live demo:** https://kykk7749.github.io/true-hourly-rate-calculator-/ — free, no sign-up, runs entirely in your browser.
+
+![True Hourly Rate Calculator — you quote $120/hr and actually keep $55.15/hr](og-preview.png)
+
+## More free calculators in this repo
+
+Four free tools live in this repository. Each one is a single static page — no sign-up, no tracking, nothing you type leaves your browser.
+
+| Free calculator | Question it answers | Live demo |
+| --- | --- | --- |
+| **True Hourly Rate Calculator** (this page, English) | You quote $120/hr — what do you really keep per hour after unpaid hours, tax, fees and overhead? | [Open →](https://kykk7749.github.io/true-hourly-rate-calculator-/) |
+| **Discount & Free Shipping Profit Calculator** (English) | 20% off + free shipping: what is left per order, and how many more orders do you need to keep the same monthly profit? | [Open →](https://kykk7749.github.io/true-hourly-rate-calculator-/discount-margin/) |
+| **Airbnb & STR Host Profit Calculator** (English) | You charge $180/night — what do you really keep per booked night, and what occupancy or rate breaks even? | [Open →](https://kykk7749.github.io/true-hourly-rate-calculator-/airbnb-profit/) |
+| **Korean Discount & Free-Shipping Break-Even Calculator** (Korean-language page) | For Korean store owners: after a discount and free shipping, what is the per-unit margin — and how many extra sales keep your monthly profit? | [Open →](https://kykk7749.github.io/true-hourly-rate-calculator-/kr-margin/) |
 
 ## What it does
 
@@ -49,13 +64,18 @@ required revenue = (target × total hours ÷ (1 − tax %) + overhead allocated)
 ## Files
 
 ```
-index.html      page markup, SEO meta, structured data
-styles.css      design system and layout (single stylesheet)
-app.js          calculation engine + live UI (exposes window.__THR for tests)
-favicon.svg     site icon
-og-preview.png  1200 × 630 social share image
-robots.txt      crawler rules
-sitemap.xml     single-URL sitemap
+index.html        this page — markup, SEO meta, structured data
+styles.css        design system and layout (single stylesheet)
+app.js            calculation engine + live UI (exposes window.__THR for tests)
+favicon.svg       site icon
+og-preview.png    1200 × 630 social share image
+discount-margin/  free discount & free shipping profit calculator (Etsy & Shopify, English)
+airbnb-profit/    free Airbnb & STR host profit calculator (English)
+kr-margin/        free discount & free-shipping break-even calculator (Korean page)
+assets/           preview images embedded in the READMEs
+portfolio/        KYKK Studio portfolio page
+robots.txt        crawler rules
+sitemap.xml       sitemap for the four calculator pages
 ```
 
 ## Run locally
@@ -76,6 +96,23 @@ This page is the free single-project check. The full **True Hourly Rate & Client
 - All-in-One 6-Template Mega Bundle — $14.99: https://payhip.com/b/z2PaM
 
 Links from the site carry `utm_source=github_pages&utm_medium=free_calculator&utm_campaign=true_hourly_rate` so traffic from this calculator can be measured separately.
+
+## Need the full spreadsheet tracker?
+
+This page is the 2-minute check. When you want the whole year in one workbook — every client, product or listing side by side, with formulas already built in — these Excel & Google Sheets trackers run on the same math:
+
+| You used... | Full spreadsheet tracker | Price |
+| --- | --- | --- |
+| True Hourly Rate Calculator | [True Hourly Rate & Client Profitability Calculator](https://payhip.com/b/f3vqT?utm_source=github&utm_medium=readme&utm_campaign=true-hourly-rate-calculator-&utm_content=true-hourly-rate) — 5 tabs, client leaderboard, minimum-rate finder, quote builder | $7.99 one-time |
+| Discount & Free Shipping Profit Calculator | [Etsy & Shopify Seller Profit OS 2027](https://payhip.com/b/MeukO?utm_source=github&utm_medium=readme&utm_campaign=true-hourly-rate-calculator-&utm_content=discount-margin) — 50-SKU pricer, discount simulator, monthly break-even tracker | $17.99 one-time |
+| Airbnb & STR Host Profit Calculator | [Airbnb & STR Host Profit OS 2027](https://payhip.com/b/e0amX?utm_source=github&utm_medium=readme&utm_campaign=true-hourly-rate-calculator-&utm_content=airbnb-profit) — 10-property portfolio, break-even pricing, 12-month seasonal planner | $19.99 one-time |
+| Freelancers who want the whole business kit | [Freelancer Launch & Profit OS 2027 — All-in-One Business Kit](https://payhip.com/b/UmrTx?utm_source=github&utm_medium=readme&utm_campaign=true-hourly-rate-calculator-&utm_content=freelancer-os) | $19.99 one-time |
+
+![True Hourly Rate & Client Profitability Calculator — Excel & Google Sheets dashboard](assets/preview_true_hourly_rate.png)
+
+Every template is an instant download from the **KYKK Studio store on Payhip**: https://payhip.com/kykkstudio?utm_source=github&utm_medium=readme&utm_campaign=true-hourly-rate-calculator-&utm_content=store-home
+
+No macros · One-time purchase · No subscription · Works in Excel and Google Sheets
 
 ## Disclaimer
 
